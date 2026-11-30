@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.4.0](https://github.com/runapi-ai/seedance-mcp/releases/tag/v0.4.0) - 2026-11-30
+
+### Added
+- Support Seedance 2.5 Flash with frame and audio-only references and explicit reference task types.
+- Expose 4k output resolution for Seedance 2.5, with H.265 (HEVC) 10-bit output.
+
+### Changed
+- Use the shared Zod 4 schema builder from MCP core and remove the unused direct Zod dependency from this model server manifest. MCP core requires Zod 4.6.6 or newer. Zod 3.x has no patch for GHSA-mrhx-c7xc-m3w5.
+- Withhold unconfirmed adaptive-duration values while preserving previously public versions.
+
+
 ## [v0.3.2](https://github.com/runapi-ai/seedance-mcp/releases/tag/v0.3.2) - 2026-10-22
 
 ### Fixed

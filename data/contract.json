@@ -5,6 +5,7 @@
     "seedance-2.0",
     "seedance-2.0-fast",
     "seedance-2.5",
+    "seedance-2.5-flash",
     "seedance-v1-pro",
     "seedance-v1-pro-fast"
   ],
@@ -19,6 +20,7 @@
         "seedance-2.0",
         "seedance-2.0-fast",
         "seedance-2.5",
+        "seedance-2.5-flash",
         "seedance-v1-pro",
         "seedance-v1-pro-fast"
       ],
@@ -113,7 +115,6 @@
           "duration_seconds": {
             "type": "integer",
             "enum": [
-              -1,
               4,
               5,
               6,
@@ -128,7 +129,7 @@
               15
             ],
             "default": 5,
-            "description": "Video duration in seconds; -1 selects duration automatically."
+            "description": "Video duration in seconds."
           },
           "generate_audio": {
             "type": "boolean",
@@ -192,7 +193,6 @@
           "duration_seconds": {
             "type": "integer",
             "enum": [
-              -1,
               4,
               5,
               6,
@@ -207,7 +207,7 @@
               15
             ],
             "default": 5,
-            "description": "Video duration in seconds; -1 selects duration automatically."
+            "description": "Video duration in seconds."
           },
           "generate_audio": {
             "type": "boolean",
@@ -272,7 +272,6 @@
           "duration_seconds": {
             "type": "integer",
             "enum": [
-              -1,
               4,
               5,
               6,
@@ -287,7 +286,7 @@
               15
             ],
             "default": 5,
-            "description": "Video duration in seconds; -1 selects duration automatically."
+            "description": "Video duration in seconds."
           },
           "generate_audio": {
             "type": "boolean",
@@ -355,10 +354,11 @@
             "enum": [
               "480p",
               "720p",
-              "1080p"
+              "1080p",
+              "4k"
             ],
             "default": "720p",
-            "description": "Output video resolution."
+            "description": "Output video resolution. 4k uses H.265 (HEVC) 10-bit."
           },
           "duration_seconds": {
             "type": "integer",
@@ -449,6 +449,150 @@
             },
             "max_items": 10,
             "description": "Public reference audio URLs; up to 10 audio files."
+          },
+          "web_search": {
+            "type": "boolean",
+            "description": "Whether to enrich the prompt with web search."
+          }
+        },
+        "seedance-2.5-flash": {
+          "prompt": {
+            "type": "string",
+            "max": 20480,
+            "length": true,
+            "description": "Video generation prompt; required only for pure text-to-video requests."
+          },
+          "model": {
+            "type": "string",
+            "required": true,
+            "description": "RunAPI model identifier."
+          },
+          "callback_url": {
+            "type": "string",
+            "description": "Webhook URL for asynchronous task updates."
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "1:1",
+              "4:3",
+              "3:4",
+              "16:9",
+              "9:16",
+              "21:9",
+              "auto"
+            ],
+            "default": "auto",
+            "description": "Output aspect ratio; frame, edit, and extend requests require auto."
+          },
+          "output_resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p"
+            ],
+            "default": "720p",
+            "description": "Output video resolution."
+          },
+          "duration_seconds": {
+            "type": "integer",
+            "enum": [
+              -1,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "default": -1,
+            "description": "Video duration in seconds; -1 selects duration automatically."
+          },
+          "generate_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether to generate synchronized audio."
+          },
+          "enable_safety_checker": {
+            "type": "boolean",
+            "description": "Whether RunAPI checks generated content for safety."
+          },
+          "return_last_frame": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether to return the generated video's last frame."
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "mp4",
+              "mov"
+            ],
+            "default": "mp4",
+            "description": "Output video container format."
+          },
+          "first_frame_image_url": {
+            "type": "string",
+            "description": "Public first-frame image URL; cannot be combined with reference inputs."
+          },
+          "last_frame_image_url": {
+            "type": "string",
+            "description": "Public last-frame image URL; requires first_frame_image_url."
+          },
+          "reference_image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "max_items": 10,
+            "description": "Public reference image URLs; up to 10 images."
+          },
+          "reference_video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "max_items": 5,
+            "description": "Public reference video URLs; up to 5 videos."
+          },
+          "reference_audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "max_items": 5,
+            "description": "Public reference audio URLs; up to 5 audio files. Audio-only references are supported."
+          },
+          "omni_reference_task_type": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "reference",
+              "edit",
+              "extend"
+            ],
+            "description": "Reference mode task type. Omit for automatic detection. edit requires a reference video, auto aspect ratio, and duration_seconds -1; extend requires a reference video and auto aspect ratio."
           },
           "web_search": {
             "type": "boolean",
