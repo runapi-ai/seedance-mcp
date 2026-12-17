@@ -65,9 +65,6 @@
             "type": "boolean",
             "default": false
           },
-          "enable_safety_checker": {
-            "type": "boolean"
-          },
           "source_image_urls": {
             "type": "array",
             "max_items": 2
@@ -213,9 +210,6 @@
             "type": "boolean",
             "default": true
           },
-          "enable_safety_checker": {
-            "type": "boolean"
-          },
           "first_frame_image_url": {
             "type": "string"
           },
@@ -291,9 +285,6 @@
           "generate_audio": {
             "type": "boolean",
             "default": true
-          },
-          "enable_safety_checker": {
-            "type": "boolean"
           },
           "first_frame_image_url": {
             "type": "string"
@@ -399,10 +390,6 @@
             "type": "boolean",
             "default": true,
             "description": "Whether to generate synchronized audio."
-          },
-          "enable_safety_checker": {
-            "type": "boolean",
-            "description": "Whether RunAPI checks generated content for safety."
           },
           "return_last_frame": {
             "type": "boolean",
@@ -534,10 +521,6 @@
             "default": true,
             "description": "Whether to generate synchronized audio."
           },
-          "enable_safety_checker": {
-            "type": "boolean",
-            "description": "Whether RunAPI checks generated content for safety."
-          },
           "return_last_frame": {
             "type": "boolean",
             "default": false,
@@ -637,9 +620,6 @@
             ],
             "required": true
           },
-          "enable_safety_checker": {
-            "type": "boolean"
-          },
           "lock_camera": {
             "type": "boolean"
           },
@@ -675,9 +655,6 @@
               10
             ],
             "required": true
-          },
-          "enable_safety_checker": {
-            "type": "boolean"
           },
           "first_frame_image_url": {
             "type": "string",
