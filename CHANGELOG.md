@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.5.0](https://github.com/runapi-ai/seedance-mcp/releases/tag/v0.5.0) - 2026-12-29
+
+### Added
+- Support Seedance 2.6, Seedance 2.6 Flash, Seedance 2.5 omni_reference_task_type, and the Seedance 2.5 draft creation and final render workflow.
+
+
 ## [v0.4.1](https://github.com/runapi-ai/seedance-mcp/releases/tag/v0.4.1) - 2026-12-17
 
 ### Removed
